@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Gun Button Fun</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: black;
+            color: white;
+            font-family: monospace;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .message {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .counter {
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        .cmd-box {
+            white-space: pre;
+            color: #0f0;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .gun-button {
+            background-color: gray;
+            color: white;
+            font-size: 50px;
+            border: none;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+        }
+
+        .gun-button:active {
+            animation: bounce 0.3s;
+        }
+
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .button-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: gold;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .rainbow-link {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            background-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 5s ease infinite;
+        }
+
+        @keyframes rainbow {
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+    </style>
+</head>
+<body>
+    <div class="cmd-box">
++-----------------------------------------+
+|                                         |
+|  Connected to server 0.0.0.0:8000       |
+|                                         |
++-----------------------------------------+
+    </div>
+
+    <div class="message">If you found this website, you're the best 😄</div>
+    <div class="counter" id="counterMessage">Clicks: 0 / 100</div>
+
+    <div class="button-row">
+        <button class="gun-button" onclick="playPew('pewSound1')">🔫</button>
+        <button class="gun-button" onclick="playPew('pewSound2')">💣</button>
+        <button class="gun-button" onclick="playPew('pewSound3')">🪓</button>
+    </div>
+
+    <div>
+        <a href="https://www.youtube.com/@PuttingTheFriesInTheBag" target="_blank" class="rainbow-link">PuttingTheFriesInTheBag</a>
+    </div>
+
+    <audio id="pewSound1"><source src="pew1.mp3" type="audio/mpeg"></audio>
+    <audio id="pewSound2"><source src="pew2.mp3" type="audio/mpeg"></audio>
+    <audio id="pewSound3"><source src="pew3.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        let clickCount = 0;
+        const goal = 100;
+
+        function playPew(soundId) {
+            const sound = document.getElementById(soundId);
+            sound.currentTime = 0;
+            sound.play();
+
+            clickCount++;
+            const counterMessage = document.getElementById('counterMessage');
+            if (clickCount < goal) {
+                counterMessage.textContent = `Clicks: ${clickCount} / ${goal}`;
+            } else if (clickCount === goal) {
+                counterMessage.textContent = `Congrats! You reached ${goal}! 🎉`;
+                launchConfetti(200);
+            }
+        }
+
+        function launchConfetti(amount) {
+            for (let i = 0; i < amount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.animationDuration = 2 + Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+    </script>
+</body>
+</html>
